@@ -34,42 +34,17 @@ def add_user(conn,username: str, password_hash: str):
     conn.commit()
 
 
-def get_user(conn, username):
-    """Find one user. Returns (id, username, password_hash), or None if not found."""
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM users WHERE username = ?", (username,))
-    return cursor.fetchone()
-
-
-def login_user(conn, username, password):
-    """Check a username and password. Returns True if they match, otherwise False."""
-    user = get_user(conn, username)
-    if user is None:
-        print("Wrong username or password")
-        return False
-    stored_hash = user[2]
-    if bcrypt.checkpw(password.encode('utf-8'), stored_hash.encode('utf-8')):
-        print("Login successful. Welcome", username)
-        return True
-    print("Wrong username or password")
-    return False
-
-
 def register_user(conn, username, password):
     hash_p = hash_password(password)
-    try:
-        add_user(conn, username, hash_p)
-    except sqlite3.IntegrityError:
-        # The UNIQUE rule on username stops the same name being added twice
-        print('That username is already taken')
-        return
-    print('User added')
+    add_user(conn, username, hash_p)
+    print('User added') 
+
+
 
 
 if __name__ == "__main__":
     conn = connect_database(DB_PATH)
     create_users_table(conn)
-
     while True:
         choice = input("Enter: (1) Register a new user or (2) Login: or (3) Exit: ")
         if choice == "1":
@@ -77,11 +52,14 @@ if __name__ == "__main__":
             password = input("Enter password: ")
             register_user(conn, username, password)
         elif choice == "2":
-            username = input("Enter username: ")
-            password = input("Enter password: ")
-            login_user(conn, username, password)
+            pass
+            registered_username = input("Enter the username")
+            registered_password = input("Enter the password: ")
         elif choice == "3":
             print("Exiting the program.")
             break
 
-    conn.close()
+    #register_user(conn, 'Anna29', 'Magic123')
+
+    coursor = conn.cursor()
+    print(coursor.execute("SELECT * from users").fetchall())
