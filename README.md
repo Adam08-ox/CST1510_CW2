@@ -15,6 +15,14 @@ streamlit run main.py       # start the app
 
 To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and put your key in it (never upload that file).
 
+## Test it
+
+```
+python -m pytest
+```
+
+There are 11 tests in `tests/test_project.py`. They cover registering and logging in, the database actions (add, update, delete, search) and the AI page (using a fake AI, so no key is needed).
+
 ## What is in it
 
 | File | Job |
@@ -23,3 +31,4 @@ To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/se
 | `load_data.py` | copies it into the database |
 | `main.py`, `pages/` | the Streamlit app |
 | `app_model/` | the code: database, users, data, login state, AI |
+| `tests/` | the pytest tests |
