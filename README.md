@@ -1,6 +1,5 @@
-# <Your app name>
-
-<Two sentences: what your app does and who it is for.>
+# <COVID-19 DATA ANALSIS APP
+<COVID-19 DATA IDK>
 
 **Data:** COVID-19 totals for every country, from the disease.sh API: https://disease.sh/v3/covid-19/countries
 
